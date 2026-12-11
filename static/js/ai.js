@@ -19,7 +19,7 @@ const SAMPLES = [
 const WHERE = [
   [['للمستفيد (العميل)', 'For the beneficiary (customer)'], ['يقترح التصنيف وأنت تكتب، وينبهك إن كتبت رقم هوية أو جوال في النص.', 'Suggests a category as you type and warns you about an ID or mobile number in your text.']],
   [['لموظف الفرز', 'For the triage officer'], ['فحوص الأهلية، التقاط الشكوى المكررة، الأولوية بأسبابها، وقائمة مرتبة بخطر التأخر.', 'Eligibility checks, duplicate detection, priority with its reasons, and a queue ordered by delay risk.']],
-  [['للباحث ورئيس الفريق', 'For the researcher and the team lead'], ['وكيل يجهّز طلب الإفادة ومسودة الوقائع والسوابق، ونصيحة بإسناد الشكوى للأقل حملاً.', 'An agent that drafts the statement request, the facts and precedents, and advises assigning to the lightest load.']],
+  [['للباحث ورئيس الفريق', 'For the researcher and the team lead'], ['وكيل يجهّز طلب الإفادة ومسودة الوقائع والسوابق، وتوصية بإسناد الشكوى للباحث الأقل عبئاً.', 'An agent that drafts the statement request, the facts and precedents, and advises assigning to the lightest load.']],
   [['لمدير الشكاوى', 'For the complaints manager'], ['مركز الذكاء: توقع التأخر، موازنة الحمل، المشاكل المتكررة، و«اسأل مِراس» بالعربية.', 'The AI centre: delay forecast, workload balance, recurring problems, and questions asked in plain Arabic.']],
   [['لمدير النظام', 'For the system administrator'], ['رصد ذكي لسجل التدقيق يلتقط محاولات الدخول المتكررة والتنزيل الكثيف.', 'A smart watch over the audit log that catches repeated sign-in failures and bulk downloads.']],
 ];
@@ -189,7 +189,7 @@ export const GUIDE = [
   { roles: ['TEAM_LEAD', 'RESEARCHER'], who: ['الباحث ورئيس الفريق', 'Researcher and team lead'], where: ['ملف الشكوى: بطاقة «وكيل مِراس»', 'The complaint file: the Miras agent card'], steps: [
     ['من ملف الشكوى اضغط «شغّل الوكيل»: يقرأ الملف ويعرض خطواته واحدة واحدة.', 'In the complaint file press "Run the agent": it reads the file and lists its steps one by one.'],
     ['راجع ما يقترحه: نص طلب الإفادة، أو مسودة الوقائع والتوصية المبدئية، مع السوابق المشابهة.', 'Review what it proposes: the information request text, or the draft facts and initial recommendation, with similar precedents.'],
-    ['أشّر «راجعتُ خطوات الوكيل وأدلته» ثم اعتمد المقترح أو ارفضه. لا يُنفَّذ شيء قبل اعتمادك.', 'Tick "I reviewed the agent\'s steps and evidence", then accept or reject. Nothing is carried out before you accept.'],
+    ['حدّد خيار «راجعتُ خطوات الوكيل وأدلته» ثم اعتمد المقترح أو ارفضه. لا يُنفَّذ شيء قبل اعتمادك.', 'Tick "I reviewed the agent\'s steps and evidence", then accept or reject. Nothing is carried out before you accept.'],
   ] },
   { roles: ['COMMITTEE_MEMBER', 'COMMITTEE_CHAIR'], who: ['اللجنة المختصة', 'The committee'], where: ['ملف الشكوى المعروضة', 'The file of the complaint presented'], steps: [
     ['اقرأ الدراسة المرفوعة، وتجد معها السوابق المشابهة التي صدر فيها قرار.', 'Read the study; similar precedents that already have a decision are listed with it.'],
@@ -197,7 +197,7 @@ export const GUIDE = [
   ] },
   { roles: ['MANAGER'], who: ['مدير الشكاوى', 'Complaints manager'], where: ['صفحة «مركز الذكاء»', 'The AI centre page'], steps: [
     ['اكتب سؤالك بالعربية في «اسأل مِراس»، مثل: ما الشكاوى المعرضة للتأخر؟ أو اضغط أحد الأسئلة المقترحة.', 'Type your question in Arabic in "Ask Miras", for example: which complaints are at risk of delay? Or press a suggested question.'],
-    ['اقرأ جدول «توقع التأخر»: لكل شكوى نسبة الخطر وسببها والخطوة التي تخفضها.', 'Read the delay forecast: each complaint has its risk, the reason and the step that lowers it.'],
+    ['اقرأ جدول «توقع التأخر»: لكل شكوى نسبة الخطر وسببها والخطوة التي تخفض هذا الخطر.', 'Read the delay forecast: each complaint has its risk, the reason and the step that lowers it.'],
     ['استخدم «موازنة الحمل» و«مشاكل متكررة» لإعادة التوزيع أو الإحالة لفريق الامتثال. التنفيذ بيدك.', 'Use the workload balance and the recurring problems to reassign or refer to compliance. Acting is up to you.'],
   ] },
   { roles: ['ADMIN'], who: ['مدير النظام', 'System administrator'], where: ['صفحة «سجل التدقيق»', 'The audit log page'], steps: [

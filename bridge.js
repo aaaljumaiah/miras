@@ -187,7 +187,7 @@
       accounts.forEach((a, i) => (groups[a.group] ||= []).push({ ...a, i }));
       const inner = Object.entries(groups).map(([g, list]) => `<h4 class="demo-g">${esc(g)}</h4><ul class="demo-list">${list.map((a) =>
         `<li><button type="button" data-i="${a.i}"><span>${esc(a.label)}${a.detail ? ` <small>${esc(a.detail)}</small>` : ''}</span><small>${esc(a.name)}</small></button></li>`).join('')}</ul>`).join('');
-      const d = sheet('اختر الحساب الذي تجرّب به', `<p class="demo-p">الدخول يتم بنفس خطوات النظام، ومنها رمز التحقق للمنسوبين، تلقائياً.</p>${inner}`);
+      const d = sheet('اختر الحساب الذي تجرّب به', `<p class="demo-p">الدخول يجري تلقائياً بخطوات النظام نفسها، ومنها رمز التحقق للمنسوبين.</p>${inner}`);
       d.addEventListener('click', async (e) => {
         const b = e.target.closest('button[data-i]');
         if (!b) return;

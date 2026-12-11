@@ -45,7 +45,7 @@ function services() {
       needs: [['قرار صادر يُلزم مقدم الخدمة بإجراء.', 'A decision that requires the provider to act.']],
       steps: [['افتح طلب التنفيذ.', 'Open the implementation request.'], ['ارفع الإثبات.', 'Upload the proof.'], ['انتظر تحقق الباحث.', "Wait for the researcher's check."]], time: T('حسب مهلة التنفيذ في القرار', "Within the decision's implementation deadline") },
     { code: 'emf', type: 'planned', who: WHO_BEN, name: ['شكوى التعرض للمجالات الكهرومغناطيسية', 'Complaint about exposure to electromagnetic fields'],
-      what: ['تحتاج مساراً فنياً فيه زيارة ميدانية وقياس، وهو غير مبني في هذه النسخة.', 'Needs a technical path with a site visit and measurement, which this version does not have.'] },
+      what: ['تحتاج مساراً فنياً فيه زيارة ميدانية وقياس، وهو غير منفَّذ في هذه النسخة.', 'Needs a technical path with a site visit and measurement, which this version does not have.'] },
     { code: 'interference', type: 'planned', who: ['الجهات المرخصة', 'Licensees'], name: ['شكوى التداخلات اللاسلكية', 'Radio interference complaint'],
       what: ['تخص الجهات المرخص لها باستخدام الطيف الترددي، وتحتاج فريقاً فنياً ونموذج بيانات مختلفاً.', 'For spectrum licensees; needs a technical team and a different data form.'] },
     { code: 'nuisance', type: 'planned', who: WHO_BEN, name: ['بلاغات الإزعاج والرسائل الاحتيالية', 'Nuisance and fraud message reports'],
@@ -63,7 +63,7 @@ function svcCard(x) {
         <dt>${T('الشروط', 'Conditions')}</dt><dd><ul class="tight">${x.needs.map((n) => html`<li>${T(...n)}</li>`)}</ul></dd>
         <dt>${T('الخطوات', 'Steps')}</dt><dd><ol class="tight">${x.steps.map((n) => html`<li>${T(...n)}</li>`)}</ol></dd>
         <dt>${T('المدة', 'Time')}</dt><dd>${x.time}</dd>
-        <dt>${T('القناة', 'Channel')}</dt><dd>${T('هذه البوابة الإلكترونية', 'This online portal')}</dd></dl></details>` : html`<p class="small muted">${T('غير مبنية في هذه النسخة.', 'Not built in this version.')}</p>`}
+        <dt>${T('القناة', 'Channel')}</dt><dd>${T('هذه البوابة الإلكترونية', 'This online portal')}</dd></dl></details>` : html`<p class="small muted">${T('غير منفَّذة في هذه النسخة.', 'Not built in this version.')}</p>`}
     ${start}</article>`;
 }
 export function servicesPage(root, m) {
@@ -107,7 +107,7 @@ export function landing(root) {
     { ar: 'الفرز', en: 'Triage', who: T('موظف الفرز', 'Triage officer'), limit: days(d.triage),
       what: T('يتحقق من الاكتمال والاختصاص، ثم يحيل الشكوى للفريق المختص، أو يعيدها إليك لاستكمال نقص، أو يرفضها بسبب مكتوب.', 'Checks completeness and jurisdiction, then routes the complaint to the right team, returns it to you for missing items, or rejects it with a written reason.'),
       get: T(`إشعار بالنتيجة. وإن أُعيدت إليك فلديك ${d.returned} أيام عمل للاستكمال.`, `A notification of the outcome. If it is returned you have ${d.returned} working days to complete it.`),
-      ai: T('يقترح الأولوية بأسبابها، يلتقط الشكوى المكررة، ويرتب قائمة الموظف بخطر التأخر.', 'Suggests the priority with its reasons, catches duplicates, and orders the officer\'s queue by delay risk.') },
+      ai: T('يقترح الأولوية بأسبابها، يلتقط الشكوى المكررة، ويرتّب قائمة الموظف حسب خطر التأخر.', 'Suggests the priority with its reasons, catches duplicates, and orders the officer\'s queue by delay risk.') },
     { ar: 'الدراسة', en: 'Study', who: T('رئيس الفريق ثم الباحث المختص', 'Team lead, then a researcher'), limit: days(studyAll),
       what: T(`رئيس الفريق يسندها لباحث، والباحث يطلب إفادة مقدم الخدمة (مهلته ${d.provider} أيام عمل) ويكتب تقرير الدراسة، ثم يراجعه رئيس الفريق.`, `The team lead assigns a researcher, who requests the provider's statement (due in ${d.provider} working days) and writes the study report, which the lead then reviews.`),
       get: T('ترى في المسار من يحمل شكواك الآن، وبياناتك الشخصية تُحجب قبل مخاطبة مقدم الخدمة.', 'The path shows who holds your complaint now, and your personal data is masked before the provider is contacted.'),
@@ -117,9 +117,9 @@ export function landing(root) {
       get: T('القرار بمنطوقه والإجراءات الملزمة المترتبة عليه.', 'The decision, its wording and the binding actions that follow.'),
       ai: T('لا دور له في القرار. يعرض السوابق المشابهة فقط ليتسق القرار معها.', 'No role in the decision. It only shows similar precedents so decisions stay consistent.') },
     { ar: 'التنفيذ', en: 'Execution', who: T('مقدم الخدمة أو الإدارة المعنية', 'The provider or the department concerned'), tag: T('مهلة لكل إجراء', 'Per-action deadline'), limit: T(`مهلة لكل إجراء، والافتراضي ${d.action} أيام عمل`, `A deadline per action, ${d.action} working days by default`),
-      what: T('لكل إجراء ملزم مسؤول ومهلة، والمنفذ يرفع إثبات التنفيذ، والمتأخر يُنبَّه عليه.', 'Every binding action has an owner and a deadline; the owner uploads proof, and overdue actions raise an alert.'),
+      what: T('لكل إجراء ملزم مسؤول ومهلة، والمنفذ يرفع إثبات التنفيذ، ويُرسَل تنبيه تلقائي عند التأخر.', 'Every binding action has an owner and a deadline; the owner uploads proof, and overdue actions raise an alert.'),
       get: T('حالة كل إجراء ومهلته أمامك في ملف الشكوى.', 'The status and deadline of every action, visible in your file.'),
-      ai: T('مؤشر خطر التأخر يرفع الشكوى التي يقترب تنفيذها من مهلته إلى رأس قائمة الباحث.', 'The delay-risk score lifts a complaint whose execution nears its deadline to the top of the researcher\'s queue.') },
+      ai: T('مؤشر خطر التأخر يرفع الشكوى التي شارفت مهلة تنفيذها على الانتهاء إلى رأس قائمة الباحث.', 'The delay-risk score lifts a complaint whose execution nears its deadline to the top of the researcher\'s queue.') },
     { ar: 'الإغلاق', en: 'Closure', who: T('الباحث المختص', 'The researcher'), tag: T('بعد التحقق', 'Once verified'), limit: T('بعد التحقق من التنفيذ', 'After execution is verified'),
       what: T('الباحث يتحقق من إثبات التنفيذ ويقبله أو يرفضه بسبب، ولا تُغلق الشكوى وفيها إجراء لم يُتحقق منه.', 'The researcher verifies the proof and accepts or rejects it with a reason; a complaint cannot close while an action is unverified.'),
       get: T('إشعار بالإغلاق، ودعوة لتقييم المعالجة.', 'A closure notice and an invitation to rate how it was handled.'),
@@ -158,7 +158,7 @@ export function landing(root) {
     ['ben', T('بوابة المستفيد (العميل)', 'Beneficiary portal (customer)'), T('تقدّم شكواك، ترفق مستنداتك، وتتابع مسارها وقرارها ثم تقيّم المعالجة.', 'File your complaint, attach documents, follow its path and decision, then rate the handling.'), T('ادخل كمستفيد', 'Enter as a beneficiary')],
     ['staff', T('بوابة موظفي الهيئة', 'Authority staff portal'), T('موظف الفرز ورئيس الفريق والباحث واللجنة: لكلٍّ قائمته وما يُطلب منه، ومعه مساعد ذكي.', 'Triage officer, team lead, researcher and committee: each has a queue and tasks, with an AI assistant.'), T('ادخل كموظف', 'Enter as staff')],
     ['provider', T('بوابة مقدم الخدمة', 'Service provider portal'), T('الجهة المشكو ضدها: ترد على طلبات الإفادة وترفع إثبات تنفيذ القرار.', 'The party complained against: answers statement requests and uploads proof of execution.'), T('ادخل كمقدم خدمة', 'Enter as a provider')],
-    ['admin', T('لوحة الإدارة', 'Management console'), T('مدير الشكاوى يرى المؤشرات ومركز الذكاء، ومدير النظام يدير الحسابات وسجل التدقيق.', 'The complaints manager sees indicators and the AI centre; the administrator manages accounts and the audit log.'), T('ادخل كإدارة', 'Enter as management')],
+    ['admin', T('لوحة الإدارة', 'Management console'), T('مدير الشكاوى يرى المؤشرات ومركز الذكاء، ومدير النظام يدير الحسابات وسجل التدقيق.', 'The complaints manager sees indicators and the AI centre; the administrator manages accounts and the audit log.'), T('ادخل كمدير', 'Enter as management')],
   ];
   const jump = (id, ar, en) => html`<button type="button" data-jump="${id}">${T(ar, en)}</button>`;
 
@@ -174,7 +174,7 @@ export function landing(root) {
             <a class="btn lg" href="#/login">${T('تابع شكواك', 'Track your complaint')}</a></div>
         </div>
         <aside class="due" aria-label="${T('الموعد المستهدف للقرار', 'Target decision date')}">
-          <p class="due-k">${T('لو قدّمت شكواك اليوم، فالموعد المستهدف للقرار', 'If you filed today, the target decision date would be')}</p>
+          <p class="due-k">${T('إذا قدّمت شكواك اليوم، فالموعد المستهدف للقرار', 'If you filed today, the target decision date would be')}</p>
           <p class="due-d">${date(due(total), true)}</p>
           <p class="due-n"><b class="num">${total}</b> ${T('يوم عمل من التقديم حتى قرار اللجنة', 'working days from submission to the committee decision')}</p>
           <p class="due-f">${T('أيام العمل من الأحد إلى الخميس. الموعد مستهدف، ويظهر في ملف شكواك من لحظة التقديم.', 'Working days run Sunday to Thursday. The date is a target and appears in your file from the moment you submit.')}</p>
@@ -250,7 +250,7 @@ export function landing(root) {
       <div class="cols2">
         <div class="panel"><h3 class="strong">${T('النفاذ الوطني الموحد', 'National single sign-on')} <span class="badge plain simtag">${T('محاكاة', 'simulated')}</span></h3><p class="muted small">${T('للمواطن والمقيم برقم الهوية أو الإقامة.', 'For citizens and residents, with the ID or Iqama number.')}</p></div>
         <div class="panel"><h3 class="strong">${T('رقم الجوال ورمز تحقق', 'Mobile number and one-time code')}</h3><p class="muted small">${T('لكل المستفيدين، ومنهم الزوار بأرقامهم الدولية.', 'For all beneficiaries, including visitors with international numbers.')}</p></div>
-        <div class="panel"><h3 class="strong">${T('البريد وكلمة المرور', 'E-mail and password')}</h3><p class="muted small">${T('ولمنسوبي الهيئة وممثلي مقدمي الخدمة مع رمز تحقق إضافي.', 'Also for staff and provider representatives, with an extra verification code.')}</p></div>
+        <div class="panel"><h3 class="strong">${T('البريد وكلمة المرور', 'E-mail and password')}</h3><p class="muted small">${T('لمنسوبي الهيئة وممثلي مقدمي الخدمة مع رمز تحقق إضافي.', 'Also for staff and provider representatives, with an extra verification code.')}</p></div>
       </div></section>
 
     <section class="band white" id="faq"><h2>${T('أسئلة شائعة', 'Frequently asked questions')}</h2>
@@ -378,7 +378,7 @@ export function login(root, m) {
     const groups = {};
     (state.config.demo_accounts || []).forEach((a, i) => { if (!v.as || WHO[v.as][3](a)) (groups[a.group] ||= []).push({ ...a, i }); });
     return html`<aside class="card"><h2>${T('حسابات العرض', 'Demo accounts')}${v.as ? html` <span class="badge plain b-mute">${WHO[v.as][0]}</span>` : ''}</h2>
-      <p class="small muted">${T('اضغط حساباً لتعبئة بياناته. كلمة المرور لكل الحسابات:', 'Click an account to fill it in. Password for every account:')} <b class="ltr">${state.config.demo_password}</b></p>
+      <p class="small muted">${T('اضغط على أي حساب لتعبئة بياناته. كلمة المرور لكل الحسابات:', 'Click an account to fill it in. Password for every account:')} <b class="ltr">${state.config.demo_password}</b></p>
       <div class="demo-list">${Object.entries(groups).map(([g, list]) => html`<h4>${g}</h4>${list.map((a) =>
         html`<button type="button" data-demo="${a.i}"><b>${a.label}${a.detail ? html`<br><span style="font-weight:400">${a.detail}</span>` : ''}</b><span>${a.name}</span></button>`)}`)}</div></aside>`;
   }
